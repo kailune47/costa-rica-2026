@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costa Rica Destination Comparison</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffaf0;
+      --ink: #24342f;
+      --muted: #65756f;
+      --line: #d9cdb8;
+      --accent: #1f7a5b;
+      --accent-soft: #dff1e8;
+      --gold: #b98028;
+      --blue: #2f6f8f;
+      --terracotta: #b85f42;
+      --shadow: 0 18px 45px rgba(38, 52, 47, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(31,122,91,0.14), transparent 32rem),
+        radial-gradient(circle at top right, rgba(184,95,66,0.14), transparent 30rem),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 22px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,250,240,0.95), rgba(239,248,243,0.95));
+      border: 1px solid rgba(217,205,184,0.8);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "🌋 🌊 🌿";
+      position: absolute;
+      right: 28px;
+      top: 24px;
+      font-size: 42px;
+      opacity: 0.22;
+      letter-spacing: 6px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      border: 1px solid rgba(31,122,91,0.22);
+      background: rgba(255,255,255,0.7);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: rgba(255,250,240,0.88);
+      border: 1px solid rgba(217,205,184,0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(38,52,47,0.08);
+      padding: 24px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .note {
+      background: #fff3d8;
+      border: 1px solid #e6c17d;
+      border-radius: 18px;
+      padding: 16px 18px;
+      color: #5b421e;
+      margin-top: 18px;
+    }
+
+    .comparison-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      background: white;
+    }
+
+    th, td {
+      border-bottom: 1px solid #e8decd;
+      border-right: 1px solid #e8decd;
+      padding: 16px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+
+    th {
+      background: #efe7d7;
+      color: #22332e;
+      font-size: 16px;
+    }
+
+    th:first-child {
+      width: 210px;
+    }
+
+    td:first-child {
+      background: #fbf4e6;
+      font-weight: 800;
+      color: #3b4b45;
+    }
+
+    .best {
+      color: #13804f;
+      font-weight: 900;
+      background: #e7f6ed;
+      border-left: 4px solid #13804f;
+    }
+
+    .stars {
+      white-space: nowrap;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      border-radius: 22px;
+      padding: 20px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 22px rgba(38,52,47,0.08);
+    }
+
+    .card.lf { border-top: 7px solid var(--accent); }
+    .card.sg { border-top: 7px solid var(--terracotta); }
+    .card.ph { border-top: 7px solid var(--blue); }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li { margin: 5px 0; }
+
+    .adventure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .adventure-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .popular {
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .winner {
+      background: linear-gradient(135deg, #e5f5eb, #fffaf0);
+      border-color: rgba(31,122,91,0.35);
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .cards, .adventure-grid { grid-template-columns: 1fr; }
+      .hero { padding: 26px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .page { padding: 0; }
+      .hero, .section, .card, .adventure-box { box-shadow: none; }
+      .comparison-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Costa Rica Trip Decision Guide</h1>
+      <p class="subtitle">
+        Comparing three realistic home bases for an 8-night group trip:
+        <strong>La Fortuna</strong>, <strong>Savegre / Dominical / Uvita</strong>, and
+        <strong>Playa Hermosa</strong>. This version prioritizes what the group actually cares about:
+        easy travel, short drives, adventure density, and beach access.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">Group of 6</span>
+        <span class="pill">8 nights</span>
+        <span class="pill">One Airbnb base</span>
+        <span class="pill">Adventure-focused</span>
+        <span class="pill">Airport + drive time matters</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Quick Recommendation</h2>
+      <div class="cards">
+        <article class="card lf winner">
+          <span class="tag">Best for adventure</span>
+          <h3>🌋 La Fortuna</h3>
+          <p>
+            Best if the group wants the most activities with the least daily driving.
+            No beach, but the adventure density is clearly the strongest.
+          </p>
+        </article>
+
+        <article class="card ph winner">
+          <span class="tag">Best for easy beach trip</span>
+          <h3>🌊 Playa Hermosa</h3>
+          <p>
+            Best if the group wants an easy airport transfer, beach access, and nearby adventures.
+            Less dramatic than La Fortuna, but much simpler logistically.
+          </p>
+        </article>
+
+        <article class="card sg">
+          <span class="tag">Most scenic / slower pace</span>
+          <h3>🌿 Savegre / Dominical / Uvita</h3>
+          <p>
+            Beautiful, but weaker for this group’s priorities. It works best if the Airbnb itself
+            is the main destination and the group is okay with more driving.
+          </p>
+        </article>
+      </div>
+
+      <div class="note">
+        <strong>Decision framing:</strong> If we optimize for adventure and logistics,
+        <strong>La Fortuna and Playa Hermosa should rank above Savegre</strong>. Savegre only wins
+        if the house/view matters more than easy access to activities.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Main Comparison</h2>
+      <div class="comparison-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>La Fortuna / Arenal</th>
+              <th>Savegre / Dominical / Uvita</th>
+              <th>Playa Hermosa / Guanacaste</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Closest Airport</td>
+              <td><strong>SJO</strong><span class="muted">San José area</span></td>
+              <td><strong>SJO</strong><span class="muted">San José area</span></td>
+              <td class="best"><strong>LIR</strong><span class="muted">Liberia / Guanacaste</span></td>
+            </tr>
+
+            <tr>
+              <td>Airport Drive to Airbnb</td>
+              <td>About <strong>3 hr</strong><span class="muted">Scenic but longer</span></td>
+              <td>About <strong>3 hr 30 min – 4 hr</strong><span class="muted">Longer, more tiring arrival</span></td>
+              <td class="best">About <strong>25–35 min</strong><span class="muted">Clearly easiest</span></td>
+            </tr>
+
+            <tr>
+              <td>Travel Ease</td>
+              <td><span class="stars">★★★☆☆</span><span class="muted">Worth it for the activity density</span></td>
+              <td><span class="stars">★★☆☆☆</span><span class="muted">More friction for a one-base trip</span></td>
+              <td class="best"><span class="stars">★★★★★</span><span class="muted">Best airport-to-house convenience</span></td>
+            </tr>
+
+            <tr>
+              <td>Adventure Density</td>
+              <td class="best"><span class="stars">★★★★★</span><span class="muted">Most adventures close together</span></td>
+              <td><span class="stars">★★★☆☆</span><span class="muted">Good, but spread out</span></td>
+              <td><span class="stars">★★★☆☆</span><span class="muted">Solid but more “adventure-lite”</span></td>
+            </tr>
+
+            <tr>
+              <td>Shortest Drives to Activities</td>
+              <td class="best">Usually <strong>10–30 min</strong><span class="muted">Best daily convenience</span></td>
+              <td>Usually <strong>30–90 min</strong><span class="muted">Depends heavily on Airbnb location</span></td>
+              <td><strong>20–90 min</strong><span class="muted">Easy beach; adventure often farther</span></td>
+            </tr>
+
+            <tr>
+              <td>Beach Access</td>
+              <td><span class="stars">★☆☆☆☆</span><span class="muted">No ocean nearby</span></td>
+              <td class="best"><span class="stars">★★★★☆</span><span class="muted">Dominical / Uvita coastline</span></td>
+              <td class="best"><span class="stars">★★★★☆</span><span class="muted">Beach base, easy access</span></td>
+            </tr>
+
+            <tr>
+              <td>Airbnb / House Wow Factor</td>
+              <td><span class="stars">★★★★☆</span><span class="muted">Volcano views, jungle, pools</span></td>
+              <td class="best"><span class="stars">★★★★★</span><span class="muted">Often the most dramatic ocean/jungle villas</span></td>
+              <td><span class="stars">★★★★☆</span><span class="muted">Beach homes, sunsets, resort feel</span></td>
+            </tr>
+
+            <tr>
+              <td>Variety for 8 Nights</td>
+              <td class="best"><span class="stars">★★★★★</span><span class="muted">Best for not getting bored</span></td>
+              <td><span class="stars">★★★☆☆</span><span class="muted">Better if slower-paced</span></td>
+              <td><span class="stars">★★★☆☆</span><span class="muted">Easy and fun, but less varied</span></td>
+            </tr>
+
+            <tr>
+              <td>Best Fit</td>
+              <td class="best">“We want the most memorable adventure trip.”</td>
+              <td>“We want a stunning house and slower scenic days.”</td>
+              <td class="best">“We want beach + easiest logistics + some adventure.”</td>
+            </tr>
+
+            <tr>
+              <td>Main Risk</td>
+              <td>No beach/ocean, so beach-focused people may feel like something is missing.</td>
+              <td>Looks amazing in photos, but can become a lot of driving and fewer easy activity days.</td>
+              <td>Very easy and pleasant, but may feel less uniquely “Costa Rica adventure” than La Fortuna.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Adventure Options by Base</h2>
+      <p class="subtitle">
+        A <span class="popular">*</span> marks destinations/experiences that are especially well-known Costa Rica highlights.
+      </p>
+
+      <div class="adventure-grid">
+        <div class="adventure-box">
+          <h3>🌋 La Fortuna / Arenal</h3>
+          <ul>
+            <li><span class="popular">Arenal Volcano *</span> — 10–25 min</li>
+            <li><span class="popular">La Fortuna Waterfall *</span> — 10–20 min</li>
+            <li><span class="popular">Hot Springs *</span> — 10–25 min</li>
+            <li><span class="popular">Mistico Hanging Bridges *</span> — 25–35 min</li>
+            <li><span class="popular">Ziplining *</span> — 10–30 min</li>
+            <li><span class="popular">Whitewater Rafting *</span> — 30–90 min depending on river/operator</li>
+            <li>Canyoning / waterfall rappelling — 15–35 min</li>
+            <li>ATV tours — 15–35 min</li>
+            <li>Lake Arenal kayaking / paddleboarding — 30–45 min</li>
+          </ul>
+        </div>
+
+        <div class="adventure-box">
+          <h3>🌿 Savegre / Dominical / Uvita</h3>
+          <ul>
+            <li><span class="popular">Nauyaca Waterfalls *</span> — 30–60 min</li>
+            <li>Dominical surfing — 20–45 min</li>
+            <li><span class="popular">Uvita / Marino Ballena *</span> — 40–75 min</li>
+            <li><span class="popular">Manuel Antonio National Park *</span> — 60–90 min</li>
+            <li>ATV tours — 30–75 min</li>
+            <li>Waterfall hikes — 30–75 min</li>
+            <li>Whale / boat tours from Uvita — 45–75 min</li>
+            <li>Beach hopping — 20–90 min</li>
+          </ul>
+        </div>
+
+        <div class="adventure-box">
+          <h3>🌊 Playa Hermosa / Guanacaste</h3>
+          <ul>
+            <li>Playa Hermosa beach — 0–10 min</li>
+            <li>Boat / snorkeling tours — 15–45 min</li>
+            <li>ATV tours — 20–60 min</li>
+            <li><span class="popular">Rincón de la Vieja National Park *</span> — 1 hr 30 min–2 hr</li>
+            <li><span class="popular">Tamarindo surfing *</span> — 1 hr 15 min–1 hr 45 min</li>
+            <li>Diamante / zipline-style adventure parks — 45–75 min</li>
+            <li>Catamaran sunset cruise — 15–45 min</li>
+            <li>Beach hopping in Guanacaste — 20–90 min</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Things We Might Not Be Thinking About</h2>
+      <ul>
+        <li><strong>One-base trips reward density.</strong> The farther activities are from the house, the more the trip becomes a driving trip.</li>
+        <li><strong>Airport convenience matters more with 6 people.</strong> Luggage, groceries, rental cars, and arrival timing become real friction.</li>
+        <li><strong>Beach access is not the same as beach quality.</strong> Some beaches are scenic but rough, murky, rocky, or better for surfing than swimming.</li>
+        <li><strong>La Fortuna has no beach, but it has the most “classic Costa Rica adventure” concentration.</strong></li>
+        <li><strong>Playa Hermosa is the easiest trip.</strong> It may not be the most epic, but it lowers stress for a group.</li>
+        <li><strong>Savegre is house-first.</strong> Choose it only if the Airbnb is so good that the house itself is part of the vacation.</li>
+        <li><strong>Rental car strategy matters.</strong> For 6 people, two SUVs may be easier than one large van, especially with luggage and mountain roads.</li>
+        <li><strong>Build in one no-plan day.</strong> Costa Rica weather and group energy both benefit from a buffer day.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Bottom Line</h2>
+      <div class="cards">
+        <article class="card lf">
+          <h3>Pick La Fortuna if…</h3>
+          <p>You want the highest-adventure, most varied, most “we really did Costa Rica” trip.</p>
+        </article>
+        <article class="card ph">
+          <h3>Pick Playa Hermosa if…</h3>
+          <p>You want the easiest logistics, beach access, and enough adventures without a stressful transfer.</p>
+        </article>
+        <article class="card sg">
+          <h3>Pick Savegre if…</h3>
+          <p>You want the most beautiful house/view and are okay with a slower, more spread-out trip.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">
+      Built for group decision-making: choose based on the trip you want day-to-day, not only the prettiest Airbnb listing.
+    </p>
+  </main>
+</body>
+</html>
