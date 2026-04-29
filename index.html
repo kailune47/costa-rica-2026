@@ -67,7 +67,7 @@
     }
 
     .subtitle {
-      max-width: 820px;
+      max-width: 850px;
       color: var(--muted);
       font-size: 18px;
       margin: 0;
@@ -150,9 +150,7 @@
       font-size: 16px;
     }
 
-    th:first-child {
-      width: 210px;
-    }
+    th:first-child { width: 210px; }
 
     td:first-child {
       background: #fbf4e6;
@@ -241,6 +239,55 @@
       border-color: rgba(31,122,91,0.35);
     }
 
+    .airbnb-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .airbnb-link {
+      display: block;
+      color: #1f5f76;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .airbnb-card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .listing-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 8px 18px rgba(38,52,47,0.06);
+    }
+
+    .listing-card a {
+      color: #1f5f76;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .listing-card .placeholder {
+      height: 120px;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(31,122,91,0.16), rgba(47,111,143,0.14)),
+        #f2eadc;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+      padding: 10px;
+    }
+
     .footer {
       margin-top: 28px;
       color: var(--muted);
@@ -248,15 +295,23 @@
       text-align: center;
     }
 
+    @media (max-width: 1000px) {
+      .airbnb-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 900px) {
       .cards, .adventure-grid { grid-template-columns: 1fr; }
       .hero { padding: 26px; }
     }
 
+    @media (max-width: 600px) {
+      .airbnb-card-grid { grid-template-columns: 1fr; }
+    }
+
     @media print {
       body { background: white; }
       .page { padding: 0; }
-      .hero, .section, .card, .adventure-box { box-shadow: none; }
+      .hero, .section, .card, .adventure-box, .listing-card { box-shadow: none; }
       .comparison-wrap { overflow: visible; }
       table { min-width: 0; font-size: 12px; }
     }
@@ -271,12 +326,12 @@
         Comparing three realistic home bases for an 8-night group trip:
         <strong>La Fortuna</strong>, <strong>Savegre / Dominical / Uvita</strong>, and
         <strong>Playa Hermosa</strong>. This version prioritizes what the group actually cares about:
-        easy travel, short drives, adventure density, and beach access.
+        easy travel, short drives, adventure density, beach access, and the Airbnb options being considered.
       </p>
 
       <div class="pill-row">
         <span class="pill">Group of 6</span>
-        <span class="pill">8 nights</span>
+        <span class="pill">7-8 nights</span>
         <span class="pill">One Airbnb base</span>
         <span class="pill">Adventure-focused</span>
         <span class="pill">Airport + drive time matters</span>
@@ -402,6 +457,33 @@
               <td>No beach/ocean, so beach-focused people may feel like something is missing.</td>
               <td>Looks amazing in photos, but can become a lot of driving and fewer easy activity days.</td>
               <td>Very easy and pleasant, but may feel less uniquely “Costa Rica adventure” than La Fortuna.</td>
+            </tr>
+            <tr>
+              <td>Airbnb Options</td>
+              <td>
+                <ul> <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/1664790456935722960?adults=6&check_in=2026-07-16&check_out=2026-07-24&guests=6&search_mode=regular_search&amenities%5B%5D=7&amenities%5B%5D=5&source_impression_id=p3_1777435735_P3OoEnAe-1jiZNgC&previous_page_section_name=1000&federated_search_id=8e0ba62f-9468-4a72-9b7a-cd0cf34117d1" target="_blank">Casa Jaguar, La Fortuna</a></li><li><a class="airbnb-link" href="https://www.airbnb.com/rooms/1637395530631310257?adults=6&check_in=2026-07-16&check_out=2026-07-24&guests=6&location=La%20Fortuna%2C%20Alajuela%2C%20Costa%20Rica&search_mode=regular_search&amenities%5B%5D=7&amenities%5B%5D=5&source_impression_id=p3_1777435554_P36hCX-YvUZ3XMrl&previous_page_section_name=1001&federated_search_id=5c2d2339-3907-4924-8ad7-da17d1ff9206" target="_blank">Private Pool Villa Magma+Volcano View</a></li>
+
+                  <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/1021217537872321119?adults=6&check_in=2026-07-16&check_out=2026-07-24&guests=6&search_mode=regular_search&amenities%5B%5D=7&amenities%5B%5D=5&photo_id=1878676201&source_impression_id=p3_1777435643_P3wv0HohiyGm2G_t&previous_page_section_name=1000&federated_search_id=ef13aeed-9914-4bfb-a6cd-1e607b9679e2" target="_blank">Arenal Volcano House</a></li>
+                 
+                  </ul>
+                </td>
+                
+                <td>
+                <ul>
+                  <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/1309700457893276265?adults=6&check_in=2026-07-16&check_out=2026-07-24&search_mode=regular_search&source_impression_id=p3_1777388894_P3tF9DENgsiXLrSP&previous_page_section_name=1000&federated_search_id=298df31d-832e-4536-8015-326d3fdc1809" target="_blank">Safe-Luxury-Ocean view</a></li>
+                
+                  <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/48122928?adults=6&check_in=2026-07-16&check_out=2026-07-24&search_mode=regular_search&source_impression_id=p3_1777388894_P3zxxJvnLNg1tR2J&previous_page_section_name=1000&federated_search_id=298df31d-832e-4536-8015-326d3fdc1809" target="_blank">Dreamy Jungle/Ocean-View Luxury Villa</a></li>
+                  <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/17400764?adults=6&check_in=2026-07-16&check_out=2026-07-24&guests=6&search_mode=regular_search&amenities%5B%5D=7&amenities%5B%5D=5&amenities%5B%5D=8&photo_id=1697838586&source_impression_id=p3_1777436093_P3G4Qa50f6QCmkQV&previous_page_section_name=1000&federated_search_id=428da44a-d470-40b5-ad8f-1b120a3f7020" target="_blank">The Sunset | Beachfront Villa</a></li>
+                </ul>
+                </td>
+                
+                <td>
+                <ul>
+                  <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/605794615977685870?adults=6&check_in=2026-07-16&check_out=2026-07-24&guests=6&location=Playa%20Hermosa%2C%20Puntarenas%2C%20Costa%20Rica&search_mode=regular_search&amenities%5B%5D=7&amenities%5B%5D=5&amenities%5B%5D=8&photo_id=2099110829&source_impression_id=p3_1777435846_P30N3Mib1de7RlaN&previous_page_section_name=1001&federated_search_id=58ccffa5-7042-489a-bae5-121ba599f94c" target="_blank">Hermosa Sunset Villa</a></li>
+           
+                  <li><a class="airbnb-link" href="https://www.airbnb.com/rooms/1645079817177723399?adults=6&check_in=2026-07-16&check_out=2026-07-24&guests=6&location=Playa%20Hermosa%2C%20Puntarenas%2C%20Costa%20Rica&search_mode=regular_search&amenities%5B%5D=7&amenities%5B%5D=5&amenities%5B%5D=8&photo_id=2557397231&source_impression_id=p3_1777435985_P3rDSfRRccRP1XcK&previous_page_section_name=1001&federated_search_id=148711ec-fde1-42bd-8b2f-039b1965ce2f" target="_blank">Beachfront House</a></li>
+                </ul>
+                </td>
             </tr>
           </tbody>
         </table>
